@@ -6,7 +6,7 @@ import src.config.DatabaseConnection;
 public class NotificationRepository {
 
     public int latestUnreadId(int userId) throws SQLException {
-        String sql = "SELECT COALESCE(MAX(message_id), 0) FROM messages "
+        String sql = "SELECT COALESCE(MAX(id), 0) FROM messages "
                    + "WHERE recipient_id = ? AND is_read = FALSE";
 
         try (Connection c = DatabaseConnection.getConnection();
