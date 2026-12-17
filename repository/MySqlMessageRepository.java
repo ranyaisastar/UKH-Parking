@@ -1,6 +1,6 @@
 package repository;
 
-import config.DataBaseConnection;
+import src.config.DatabaseConnection;
 import model.Message;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -14,7 +14,7 @@ public class MySqlMessageRepository implements MessageRepository {
     @Override
     public void save(Message m) {
         String sql = "INSERT INTO messages (sender_id, recipient_id, plate, body) VALUES (?, ?, ?, ?)";
-        try (Connection con = DataBaseConnection.getConnection();
+        try (Connection con = DatabaseConnection.getConnection();
              PreparedStatement ps = con.prepareStatement(sql)) {
             ps.setInt(1, m.getSenderId());
             ps.setInt(2, m.getRecipientId());
@@ -30,7 +30,7 @@ public class MySqlMessageRepository implements MessageRepository {
     public List<Message> findByRecipient(int recipientId) {
         String sql = "SELECT * FROM messages WHERE recipient_id = ? ORDER BY sent_at DESC";
         List<Message> result = new ArrayList<>();
-        try (Connection con = DataBaseConnection.getConnection();
+        try (Connection con = DatabaseConnection.getConnection();
              PreparedStatement ps = con.prepareStatement(sql)) {
             ps.setInt(1, recipientId);
             try (ResultSet rs = ps.executeQuery()) {
@@ -50,7 +50,7 @@ public class MySqlMessageRepository implements MessageRepository {
     @Override
     public void markAsRead(int messageId) {
         String sql = "UPDATE messages SET is_read = TRUE WHERE id = ?";
-        try (Connection con = DataBaseConnection.getConnection();
+        try (Connection con = DatabaseConnection.getConnection();
              PreparedStatement ps = con.prepareStatement(sql)) {
             ps.setInt(1, messageId);
             ps.executeUpdate();
