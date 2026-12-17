@@ -1,7 +1,7 @@
+
 package controller;
 
-import java.io.Console;
-
+import java.util.Scanner;
 import model.User;
 import service.UserService;
 
@@ -13,22 +13,24 @@ public class UserController {
         new UserController().showLogin();
     }
 
-    /** Asks for an email and password in the terminal, then reports the result. */
     private void showLogin() {
-        Console console = System.console();
-        String email = console.readLine("Email: ").trim();
-        String password = console.readLine("Password: ");
-if (email.isEmpty() || password.isEmpty()) {
-    System.out.println("Please enter both email and password.");
-    return;
-}
+        Scanner scanner = new Scanner(System.in);
+
+        System.out.print("Email: ");
+        String email = scanner.nextLine().trim();
+
+        System.out.print("Password: ");
+        String password = scanner.nextLine();
+
         try {
             User user = userService.login(email, password);
+
             if (user == null) {
                 System.out.println("Wrong email or password.");
             } else {
                 System.out.println("Welcome, " + user.getUsername() + "!");
             }
+
         } catch (Exception e) {
             System.out.println("Login failed: " + e.getMessage());
         }
