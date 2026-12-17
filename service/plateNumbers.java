@@ -1,7 +1,7 @@
 package service;
-import java.utill.locale;
+import java.util.Locale;
 
-public class plateNumbers {
+public class PlateNumbers {
     public static String normalize(String plate){
         if(plate==null){
             throw new IllegalArgumentException(
@@ -9,7 +9,7 @@ public class plateNumbers {
             );
         }
         plate = plate.trim()
-          .toUpperCase(locale.ROOT)
+          .toUpperCase(Locale.ROOT)
           .replaceAll("\\s+", " ");
 
           if(!plate.matches("[a-Z0-9 -]{2,20}")

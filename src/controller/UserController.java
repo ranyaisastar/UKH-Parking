@@ -30,6 +30,7 @@ public class UserController {
                 System.out.println("Wrong email or password.");
             } else {
                 System.out.println("Welcome, " + user.getUsername() + "!");
+                presentation.Main.showMenu(user.getUserId());
             }
 
         } catch (Exception e) {
