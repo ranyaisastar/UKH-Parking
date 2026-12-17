@@ -1,10 +1,10 @@
 
-package src.controller;
+package controller;
 
 import java.util.Scanner;
 
-import src.model.User;
-import src.service.UserService;
+import model.User;
+import service.UserService;
 
 public class UserController {
 
