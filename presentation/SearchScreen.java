@@ -1,21 +1,47 @@
-package parking.presentation;
-import parking.controller.SearchController;
-import java.sql.SQLException;
-public class SearchScreen {
-    public static void open(int userId) throws SQLException {
+package presentation;
 
-        String plate = Ui.ask("Enter the vehicle plate number:");
-        var result = SearchController.search(plate);
-        if (result.isEmpty()) {
-            Ui.info("Vehicle not found.");
+import controller.SearchController;
+import javax.swing.JOptionPane;
+
+public class SearchScreen {
+
+    public static void open(int userId) {
+
+        String plate = JOptionPane.showInputDialog(
+            "Enter vehicle plate number:"
+        );
+
+        if (plate == null) {
             return;
         }
-        var car = result.get();
-        Ui.info(
-            "Vehicle found!\n" +
-            "Plate: " + car.plate() + "\n" +
-            "Model: " + car.model() + "\n" +
-            "Contact owner through in-app messaging."
-        );
+
+        try {
+
+            var result = SearchController.search(plate);
+
+            if (result.isEmpty()) {
+
+                JOptionPane.showMessageDialog(
+                    null, "Vehicle not found."
+                );
+
+            } else {
+
+                var car = result.get();
+
+                JOptionPane.showMessageDialog(
+                    null,
+                    "Vehicle found!\n" +
+                    "Plate: " + car.plate() + "\n" +
+                    "Model: " + car.model()
+                );
+            }
+
+        } catch (Exception e) {
+
+            JOptionPane.showMessageDialog(
+                null, e.getMessage()
+            );
+        }
     }
 }
