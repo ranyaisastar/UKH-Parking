@@ -18,7 +18,10 @@ public class UserController {
         Console console = System.console();
         String email = console.readLine("Email: ").trim();
         String password = console.readLine("Password: ");
-
+if (email.isEmpty() || password.isEmpty()) {
+    System.out.println("Please enter both email and password.");
+    return;
+}
         try {
             User user = userService.login(email, password);
             if (user == null) {
