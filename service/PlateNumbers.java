@@ -12,7 +12,7 @@ public class PlateNumbers {
           .toUpperCase(Locale.ROOT)
           .replaceAll("\\s+", " ");
 
-          if(!plate.matches("[a-Z0-9 -]{2,20}")
+          if(!plate.matches("[A-Z0-9 -]{2,20}")
             || !plate.matches(".*[0-9].*")) {
                 throw new IllegalArgumentException(
                     "Invalid plate number"
