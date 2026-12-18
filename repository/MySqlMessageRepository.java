@@ -1,6 +1,6 @@
 package repository;
 
-import src.config.DatabaseConnection;
+import config.DatabaseConnection;
 import model.Message;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
