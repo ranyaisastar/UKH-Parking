@@ -1,7 +1,10 @@
 package controller;
 
+import java.sql.SQLException;
+
 import model.Message;
 import repository.MySqlMessageRepository;
+import repository.VehicleRepository;
 import service.MessageService;
 import service.PlateNumbers;
 
@@ -10,10 +13,24 @@ public class MessageController {
     private static final MessageService SERVICE =
         new MessageService(new MySqlMessageRepository());
 
-    public static void send(int senderId, int recipientId,
-                            String plate, String body) {
+    public static void send(int senderId, String plate,
+                            String body) throws SQLException {
 
         plate = PlateNumbers.normalize(plate);
+
+        var vehicle = VehicleRepository.findByPlate(plate)
+            .orElseThrow(() ->
+                new IllegalArgumentException("Vehicle not found.")
+            );
+
+        int recipientId = vehicle.ownerId();
+
+        if (senderId == recipientId) {
+            throw new IllegalArgumentException(
+                "You cannot send a message to yourself."
+            );
+        }
+
         SERVICE.send(senderId, recipientId, plate, body);
     }
 
@@ -24,7 +41,6 @@ public class MessageController {
         for (Message m : SERVICE.getInbox(userId)) {
             result.append(m.isRead() ? "  " : "* ")
                   .append("Car ").append(m.getPlate())
-                  .append(" | from user ").append(m.getSenderId())
                   .append(" | ").append(m.getBody())
                   .append("\n");
         }
