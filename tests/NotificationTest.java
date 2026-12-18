@@ -1,4 +1,3 @@
-package tests;
 import controller.NotificationController;
 
 public class NotificationTest {
