@@ -1,7 +1,11 @@
+
 package presentation;
 
 import controller.CarController;
+
 import javax.swing.JOptionPane;
+import java.sql.SQLException;
+import java.util.concurrent.CancellationException;
 
 public class CarScreen {
 
@@ -37,20 +41,22 @@ public class CarScreen {
                 switch (choice) {
 
                     case 0 -> {
-                        String plate = ask("Enter plate:");
-                        String model = ask("Enter model:");
+                        String plate = ask("Enter plate number:");
+                        String model = ask("Enter vehicle model:");
 
                         CarController.add(userId, plate, model);
 
                         show("Vehicle added successfully.");
                     }
 
-                    case 1 -> show(CarController.list(userId));
+                    case 1 -> show(
+                        CarController.list(userId)
+                    );
 
                     case 2 -> {
                         String oldPlate = ask("Current plate:");
                         String newPlate = ask("New plate:");
-                        String model = ask("New model:");
+                        String model = ask("New vehicle model:");
 
                         CarController.edit(
                             userId, oldPlate, newPlate, model
@@ -60,22 +66,33 @@ public class CarScreen {
                     }
 
                     case 3 -> {
-                        String plate = ask("Enter plate to delete:");
+                        String plate = ask("Plate number to delete:");
 
-                        if (JOptionPane.showConfirmDialog(
-                                null, "Delete this vehicle?",
-                                "Confirm",
-                                JOptionPane.YES_NO_OPTION
-                            ) == JOptionPane.YES_OPTION) {
+                        int confirm = JOptionPane.showConfirmDialog(
+                            null,
+                            "Delete this vehicle?",
+                            "Confirm",
+                            JOptionPane.YES_NO_OPTION
+                        );
+
+                        if (confirm == JOptionPane.YES_OPTION) {
 
                             CarController.delete(userId, plate);
+
                             show("Vehicle deleted successfully.");
                         }
                     }
                 }
 
-            } catch (Exception e) {
+            } catch (CancellationException e) {
+                // Return to the vehicle menu.
+
+            } catch (IllegalArgumentException e) {
                 show(e.getMessage());
+
+            } catch (SQLException e) {
+                e.printStackTrace();
+                show("Database error. Check your connection.");
             }
         }
     }
@@ -84,9 +101,13 @@ public class CarScreen {
 
         String input = JOptionPane.showInputDialog(message);
 
-        if (input == null || input.isBlank()) {
+        if (input == null) {
+            throw new CancellationException();
+        }
+
+        if (input.isBlank()) {
             throw new IllegalArgumentException(
-                "No information entered."
+                "This field cannot be empty."
             );
         }
 
@@ -94,6 +115,7 @@ public class CarScreen {
     }
 
     private static void show(String message) {
+
         JOptionPane.showMessageDialog(null, message);
     }
 }
