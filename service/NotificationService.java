@@ -23,7 +23,4 @@ public class NotificationService {
         }
         return isNew;
     }
-     public String latestMessageText(int userId) throws SQLException {
-        return repository.latestUnreadText(userId);
-    }
 }
