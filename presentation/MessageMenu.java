@@ -1,48 +1,91 @@
 package presentation;
 
 import controller.MessageController;
-import java.util.Scanner;
+import javax.swing.JOptionPane;
 
 public class MessageMenu {
 
-    public static void show(int userId, Scanner in) {
-        while (true) {
-            System.out.println("\n--- Messages ---");
-            System.out.println("1. Send a message");
-            System.out.println("2. View my inbox");
-            System.out.println("0. Back");
-            System.out.print("Choose: ");
-            String choice = in.nextLine().trim();
+    private static final int SEND = 0;
+    private static final int INBOX = 1;
+    private static final int BACK = 2;
 
-            try {
-                switch (choice) {
-                    case "1" -> send(userId, in);
-                    case "2" -> System.out.println(MessageController.inbox(userId));
-                    case "0" -> { return; }
-                    default -> System.out.println("Invalid choice.");
+    public static void show(int userId) {
+
+        String[] options = {
+            "Send Message",
+            "View Inbox",
+            "Back"
+        };
+
+        while (true) {
+
+            int choice = JOptionPane.showOptionDialog(
+                null,
+                "Messages",
+                "UKH Parking",
+                JOptionPane.DEFAULT_OPTION,
+                JOptionPane.PLAIN_MESSAGE,
+                null,
+                options,
+                options[SEND]
+            );
+
+            if (choice == JOptionPane.CLOSED_OPTION ||
+                choice == BACK) {
+                return;
+            }
+
+            switch (choice) {
+
+                case SEND -> {
+                    String plate = JOptionPane.showInputDialog(
+                        "Enter the vehicle plate number:"
+                    );
+
+                    if (plate != null) {
+                        contact(userId, plate);
+                    }
                 }
-            } catch (IllegalArgumentException e) {
-                System.out.println("Error: " + e.getMessage());
+
+                case INBOX -> {
+                    try {
+                        JOptionPane.showMessageDialog(
+                            null,
+                            MessageController.inbox(userId)
+                        );
+                    } catch (Exception e) {
+                        JOptionPane.showMessageDialog(
+                            null, "Unable to load messages."
+                        );
+                    }
+                }
             }
         }
     }
 
-    private static void send(int userId, Scanner in) {
-        System.out.print("Car number of the blocking car: ");
-        String plate = in.nextLine();
+    public static void contact(int userId, String plate) {
 
-        System.out.print("Recipient user id: ");
-        int recipientId;
-        try {
-            recipientId = Integer.parseInt(in.nextLine().trim());
-        } catch (NumberFormatException e) {
-            throw new IllegalArgumentException("Enter a valid number.");
+        String body = JOptionPane.showInputDialog(
+            "Enter your message for vehicle " + plate + ":"
+        );
+
+        if (body == null) {
+            return;
         }
 
-        System.out.print("Message: ");
-        String body = in.nextLine();
+        try {
 
-        MessageController.send(userId, recipientId, plate, body);
-        System.out.println("Message sent.");
+            MessageController.send(userId, plate, body);
+
+            JOptionPane.showMessageDialog(
+                null, "Message sent successfully."
+            );
+
+        } catch (Exception e) {
+
+            JOptionPane.showMessageDialog(
+                null, e.getMessage()
+            );
+        }
     }
 }
