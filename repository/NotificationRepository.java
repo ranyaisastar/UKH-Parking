@@ -1,7 +1,7 @@
 package repository;
 
 import java.sql.*;
-import src.config.DatabaseConnection;
+import config.DatabaseConnection;
 
 public class NotificationRepository {
 
