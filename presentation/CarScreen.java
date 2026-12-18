@@ -9,6 +9,12 @@ import java.util.concurrent.CancellationException;
 
 public class CarScreen {
 
+    private static final int ADD_VEHICLE = 0;
+    private static final int VIEW_VEHICLES = 1;
+    private static final int EDIT_VEHICLE = 2;
+    private static final int DELETE_VEHICLE = 3;
+    private static final int BACK = 4;
+
     public static void open(int userId) {
 
         String[] options = {
@@ -29,10 +35,10 @@ public class CarScreen {
                 JOptionPane.PLAIN_MESSAGE,
                 null,
                 options,
-                options[0]
+                options[ADD_VEHICLE]
             );
 
-            if (choice == -1 || choice == 4) {
+            if (choice == JOptionPane.CLOSED_OPTION || choice == BACK) {
                 return;
             }
 
@@ -40,7 +46,7 @@ public class CarScreen {
 
                 switch (choice) {
 
-                    case 0 -> {
+                    case ADD_VEHICLE  -> {
                         String plate = ask("Enter plate number:");
                         String model = ask("Enter vehicle model:");
 
@@ -49,11 +55,11 @@ public class CarScreen {
                         show("Vehicle added successfully.");
                     }
 
-                    case 1 -> show(
+                    case VIEW_VEHICLES -> show(
                         CarController.list(userId)
                     );
 
-                    case 2 -> {
+                    case EDIT_VEHICLE -> {
                         String oldPlate = ask("Current plate:");
                         String newPlate = ask("New plate:");
                         String model = ask("New vehicle model:");
@@ -65,7 +71,7 @@ public class CarScreen {
                         show("Vehicle updated successfully.");
                     }
 
-                    case 3 -> {
+                    case DELETE_VEHICLE -> {
                         String plate = ask("Plate number to delete:");
 
                         int confirm = JOptionPane.showConfirmDialog(
