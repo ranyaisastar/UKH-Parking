@@ -101,9 +101,9 @@ public class UserController {
 
             show("Welcome, " + user.getUsername() + "!");
 
-            // Main menu will be added later
+presentation.Main.showMenu(user.getUserId());
 
-            return true;
+return true;
 
         } catch (Exception e) {
             e.printStackTrace();
