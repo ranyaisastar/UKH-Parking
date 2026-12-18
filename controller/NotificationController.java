@@ -1,12 +1,16 @@
 package controller;
 
-import java.util.concurrent.*;
+import java.util.concurrent.Executors;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
+import presentation.NotificationScreen;
 import service.NotificationService;
 
 public class NotificationController {
 
     private static final int CHECK_SECONDS = 2;
     private final NotificationService service = new NotificationService();
+    private final NotificationScreen screen = new NotificationScreen();
 
     public void setEnabled(boolean enabled) {
         service.setEnabled(enabled);
@@ -17,7 +21,8 @@ public class NotificationController {
         timer.scheduleWithFixedDelay(() -> {
             try {
                 if (service.hasNewMessage(userId)) {
-                    System.out.println("You have a new message!");
+                    String text = service.latestMessageText(userId);
+                    screen.showNewMessage(text, () -> screen.showMessage(text));
                 }
             } catch (Exception e) {
                 System.out.println("Notification error: " + e.getMessage());
