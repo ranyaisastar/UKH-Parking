@@ -1,10 +1,10 @@
 
-package src.controller;
+package controller;
 
 import java.util.Scanner;
 
-import src.model.User;
-import src.service.UserService;
+import model.User;
+import service.UserService;
 
 public class UserController {
 
@@ -30,6 +30,7 @@ public class UserController {
                 System.out.println("Wrong email or password.");
             } else {
                 System.out.println("Welcome, " + user.getUsername() + "!");
+                presentation.Main.showMenu(user.getUserId());
             }
 
         } catch (Exception e) {
